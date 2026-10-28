@@ -8,6 +8,7 @@ import Falha from './pages/Falha';
 import Produtos from './pages/Produtos';
 import { CarrinhoProvider } from './contexts/CarrinhoContext';
 import RotaPrivada from './routes/RotaPrivada';
+import DetalheProduto from './pages/DetalheProduto';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/produtos" replace />} />
           <Route path="/produtos" element={<Produtos />} />
+          <Route path="/produtos/:id" element={<DetalheProduto />} />
           <Route path="/carrinho" element={<Carrinho />} />
           <Route element={<RotaPrivada />}>
             <Route path="/pagamento" element={<Pagamento />} />
