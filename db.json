@@ -1,0 +1,112 @@
+{
+  "produtos": [
+    {
+      "id": "1",
+      "nome": "Notebook",
+      "descricao": "Notebook para trabalho e estudos.",
+      "preco": 3500,
+      "categoria": "Informática",
+      "imagem": "https://placehold.co/600x400?text=Notebook",
+      "estoque": 10
+    },
+    {
+      "id": "2",
+      "nome": "Mouse sem fio",
+      "descricao": "Mouse sem fio para uso diário.",
+      "preco": 120,
+      "categoria": "Acessórios",
+      "imagem": "https://placehold.co/600x400?text=Mouse",
+      "estoque": 25
+    },
+    {
+      "id": "3",
+      "nome": "Teclado mecânico",
+      "descricao": "Teclado mecânico para digitação.",
+      "preco": 280,
+      "categoria": "Acessórios",
+      "imagem": "https://placehold.co/600x400?text=Teclado",
+      "estoque": 15
+    },
+    {
+      "id": "4",
+      "nome": "Monitor",
+      "descricao": "Monitor para produtividade e entretenimento.",
+      "preco": 950,
+      "categoria": "Informática",
+      "imagem": "https://placehold.co/600x400?text=Monitor",
+      "estoque": 8
+    },
+    {
+      "id": "5",
+      "nome": "Headset",
+      "descricao": "Headset com microfone para chamadas e jogos.",
+      "preco": 210,
+      "categoria": "Áudio",
+      "imagem": "https://placehold.co/600x400?text=Headset",
+      "estoque": 12
+    },
+    {
+      "id": "6",
+      "nome": "Webcam HD",
+      "descricao": "Webcam HD para reuniões por vídeo.",
+      "preco": 180,
+      "categoria": "Acessórios",
+      "imagem": "https://placehold.co/600x400?text=Webcam",
+      "estoque": 14
+    },
+    {
+      "id": "7",
+      "nome": "Caixa de som Bluetooth",
+      "descricao": "Caixa de som compacta para ouvir música.",
+      "preco": 160,
+      "categoria": "Áudio",
+      "imagem": "https://placehold.co/600x400?text=Caixa+de+som",
+      "estoque": 9
+    },
+    {
+      "id": "8",
+      "nome": "SSD 1 TB",
+      "descricao": "Unidade SSD de 1 TB para armazenamento.",
+      "preco": 420,
+      "categoria": "Informática",
+      "imagem": "https://placehold.co/600x400?text=SSD",
+      "estoque": 11
+    },
+    {
+      "id": "9",
+      "nome": "Carregador USB-C",
+      "descricao": "Carregador USB-C para dispositivos compatíveis.",
+      "preco": 95,
+      "categoria": "Acessórios",
+      "imagem": "https://placehold.co/600x400?text=Carregador",
+      "estoque": 20
+    },
+    {
+      "id": "10",
+      "nome": "Fone Bluetooth",
+      "descricao": "Fone Bluetooth para uso diário.",
+      "preco": 240,
+      "categoria": "Áudio",
+      "imagem": "https://placehold.co/600x400?text=Fone+Bluetooth",
+      "estoque": 13
+    },
+    {
+      "id": "11",
+      "nome": "Tablet",
+      "descricao": "Tablet para leitura, estudos e navegação.",
+      "preco": 1250,
+      "categoria": "Informática",
+      "imagem": "https://placehold.co/600x400?text=Tablet",
+      "estoque": 6
+    },
+    {
+      "id": "12",
+      "nome": "Microfone USB",
+      "descricao": "Microfone USB para gravação e reuniões.",
+      "preco": 320,
+      "categoria": "Áudio",
+      "imagem": "https://placehold.co/600x400?text=Microfone",
+      "estoque": 7
+    }
+  ]
+}
