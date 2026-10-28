@@ -1,20 +1,30 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Carrinho from "./pages/Carrinho";
-import Pagamento from "./pages/Pagamento";
-import Sucesso from "./pages/Sucesso";
-import Falha from "./pages/Falha";
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import Carrinho from './pages/Carrinho';
+import Pagamento from './pages/Pagamento';
+import Sucesso from './pages/Sucesso';
+import Falha from './pages/Falha';
+import Produtos from './pages/Produtos';
+import { CarrinhoProvider } from './contexts/CarrinhoContext';
+import RotaPrivada from './routes/RotaPrivada';
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Carrinho />} />
-        <Route path="/pagamento" element={<Pagamento />} />
-        <Route path="/sucesso" element={<Sucesso />} />
-        <Route path="/falha" element={<Falha />} />
-      </Routes>
-    </BrowserRouter>
+    <CarrinhoProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/produtos" replace />} />
+          <Route path="/produtos" element={<Produtos />} />
+          <Route path="/carrinho" element={<Carrinho />} />
+          <Route element={<RotaPrivada />}>
+            <Route path="/pagamento" element={<Pagamento />} />
+          </Route>
+          <Route path="/sucesso" element={<Sucesso />} />
+          <Route path="/falha" element={<Falha />} />
+        </Routes>
+      </BrowserRouter>
+    </CarrinhoProvider>
   );
 }
 
