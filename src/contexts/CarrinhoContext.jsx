@@ -1,54 +1,28 @@
+import { useCallback, useMemo, useState } from "react";
+import PropTypes from "prop-types";
+import { CarrinhoContext } from "./contextoCarrinho";
 
-import { useCallback, useMemo, useState } from 'react';
-import PropTypes from 'prop-types';
-import { CarrinhoContext } from './contextoCarrinho';
+import {
+  adicionarItemCarrinho,
+  alterarQuantidadeCarrinho,
+  removerItemCarrinho,
+  calcularQuantidadeTotal,
+  calcularValorTotal,
+} from "../utils/regrasCarrinho";
 
 export function CarrinhoProvider({ children }) {
   const [itens, setItens] = useState([]);
 
   const adicionarItem = useCallback((produto) => {
-    if (produto.estoque <= 0) return;
-
-    setItens((atuais) => {
-      const existente = atuais.find(
-        (item) => String(item.id) === String(produto.id)
-      );
-
-      if (existente) {
-        if (existente.quantidade >= produto.estoque) {
-          return atuais;
-        }
-
-        return atuais.map((item) =>
-          String(item.id) === String(produto.id)
-            ? { ...item, quantidade: item.quantidade + 1 }
-            : item
-        );
-      }
-
-      return [...atuais, { ...produto, quantidade: 1 }];
-    });
+    setItens((atuais) => adicionarItemCarrinho(atuais, produto));
   }, []);
 
   const alterarQuantidade = useCallback((id, quantidade) => {
-    if (!Number.isInteger(quantidade) || quantidade < 1) return;
-
-    setItens((atuais) =>
-      atuais.map((item) => {
-        if (String(item.id) !== String(id)) return item;
-
-        return {
-          ...item,
-          quantidade: Math.min(quantidade, item.estoque),
-        };
-      })
-    );
+    setItens((atuais) => alterarQuantidadeCarrinho(atuais, id, quantidade));
   }, []);
 
   const removerItem = useCallback((id) => {
-    setItens((atuais) =>
-      atuais.filter((item) => String(item.id) !== String(id))
-    );
+    setItens((atuais) => removerItemCarrinho(atuais, id));
   }, []);
 
   const limparCarrinho = useCallback(() => {
@@ -56,18 +30,11 @@ export function CarrinhoProvider({ children }) {
   }, []);
 
   const quantidadeTotal = useMemo(
-    () => itens.reduce((total, item) => total + item.quantidade, 0),
-    [itens]
+    () => calcularQuantidadeTotal(itens),
+    [itens],
   );
 
-  const valorTotal = useMemo(
-    () =>
-      itens.reduce(
-        (total, item) => total + item.preco * item.quantidade,
-        0
-      ),
-    [itens]
-  );
+  const valorTotal = useMemo(() => calcularValorTotal(itens), [itens]);
 
   const valor = useMemo(
     () => ({
@@ -87,7 +54,7 @@ export function CarrinhoProvider({ children }) {
       limparCarrinho,
       quantidadeTotal,
       valorTotal,
-    ]
+    ],
   );
 
   return (

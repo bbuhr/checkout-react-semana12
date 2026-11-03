@@ -5,7 +5,6 @@ import ProdutoCard from "../components/molecules/ProdutoCard";
 import useProdutos from "../hooks/useProdutos";
 import useCarrinho from "../hooks/useCarrinho";
 import { filtrarProdutos } from "../utils/busca";
-import TextField from "@mui/material/TextField";
 
 export default function Produtos() {
   const [termo, setTermo] = useState("");
@@ -43,15 +42,12 @@ export default function Produtos() {
         <Link to="/carrinho">Carrinho ({quantidadeTotal})</Link>
       </header>
 
-      <TextField
-        id="busca-produtos"
-        label="Buscar produto"
-        type="search"
+      <input
+        type="text"
         value={termo}
-        onChange={(evento) => setTermo(evento.target.value)}
-        placeholder="Digite o nome do produto"
-        fullWidth
-        size="medium"
+        onChange={(e) => setTermo(e.target.value)}
+        placeholder="Buscar produtos..."
+        className="campo-busca"
       />
 
       {produtosFiltrados.length === 0 ? (

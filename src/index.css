@@ -533,3 +533,18 @@ h1 {
   border-radius: 4px;
   font-size: 16px;
 }
+
+.campo-busca {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #222;
+  background-color: #fff;
+  outline: none;
+}
+
+.campo-busca:focus {
+  border-color: #1976d2;
+}

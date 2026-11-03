@@ -1,6 +1,14 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import useCarrinho from "../hooks/useCarrinho";
 
 function Sucesso() {
+  const { limparCarrinho } = useCarrinho();
+
+  useEffect(() => {
+    limparCarrinho();
+  }, [limparCarrinho]);
+
   return (
     <main>
       <section aria-labelledby="titulo-sucesso">
@@ -12,8 +20,8 @@ function Sucesso() {
           Seu pedido foi processado corretamente.
         </p>
 
-        <Link to="/">
-          Voltar ao carrinho
+        <Link to="/produtos">
+          Continuar comprando
         </Link>
       </section>
     </main>
