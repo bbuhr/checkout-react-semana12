@@ -1,5 +1,5 @@
-import { Navigate, Outlet } from 'react-router-dom';
-import useCarrinho from '../hooks/useCarrinho';
+import { Navigate, Outlet } from "react-router-dom";
+import useCarrinho from "../hooks/useCarrinho";
 
 export default function RotaPrivada() {
   const { itens } = useCarrinho();

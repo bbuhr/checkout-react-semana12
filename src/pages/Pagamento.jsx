@@ -1,11 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Alert,
-  Button,
-  Card,
-  CardContent,
-  Typography,
-} from "@mui/material";
+import { Alert, Button, Card, CardContent, Typography } from "@mui/material";
 
 import ResumoCompra from "../components/ResumoCompra";
 import usePagamento from "../hooks/usePagamento";
@@ -14,7 +8,7 @@ import { limparNumeroCartao, cartaoComDigitosIguais } from "../utils/pagamento";
 
 export default function Pagamento() {
   const navigate = useNavigate();
-  const { valorTotal, limparCarrinho } = useCarrinho();
+  const { valorTotal } = useCarrinho();
 
   const {
     register,
@@ -33,7 +27,7 @@ export default function Pagamento() {
     }
 
     await processarPagamento(dados);
-    limparCarrinho();
+
     navigate("/sucesso");
   }
 
