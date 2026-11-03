@@ -1,23 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
-function Falha() {
+export default function Falha() {
   return (
     <main>
-      <section aria-labelledby="titulo-falha">
-        <h1 id="titulo-falha">
-          tentativa de golpe
-        </h1>
-
-        <p>
-          Não foi possível concluir a compra.
-        </p>
-
-        <Link to="/pagamento">
-          Voltar ao pagamento
-        </Link>
-      </section>
+      <h1>tentativa de golpe</h1>
+      <p>O pagamento não foi aprovado.</p>
+      <Link to="/pagamento">Tentar novamente</Link>
+      {' | '}
+      <Link to="/carrinho">Voltar ao carrinho</Link>
     </main>
   );
 }
-
-export default Falha;
