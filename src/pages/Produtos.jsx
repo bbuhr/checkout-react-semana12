@@ -1,24 +1,28 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-
-import ProdutoCard from '../components/molecules/ProdutoCard';
-import useProdutos from '../hooks/useProdutos';
-import useCarrinho from '../hooks/useCarrinho';
-import { filtrarProdutos } from '../utils/busca';
+import ProdutoCard from "../components/molecules/ProdutoCard";
+import useProdutos from "../hooks/useProdutos";
+import useCarrinho from "../hooks/useCarrinho";
+import { filtrarProdutos } from "../utils/busca";
+import TextField from "@mui/material/TextField";
 
 export default function Produtos() {
-  const [termo, setTermo] = useState('');
+  const [termo, setTermo] = useState("");
   const { produtos, carregando, erro } = useProdutos();
   const { adicionarItem, quantidadeTotal } = useCarrinho();
 
   const produtosFiltrados = useMemo(
     () => filtrarProdutos(produtos, termo),
-    [produtos, termo]
+    [produtos, termo],
   );
 
   if (carregando) {
-    return <main><p>Carregando produtos...</p></main>;
+    return (
+      <main>
+        <p>Carregando produtos...</p>
+      </main>
+    );
   }
 
   if (erro) {
@@ -36,25 +40,25 @@ export default function Produtos() {
     <main className="catalogo">
       <header className="catalogo__cabecalho">
         <h1>Catálogo de produtos</h1>
-        <Link to="/carrinho">
-          Carrinho ({quantidadeTotal})
-        </Link>
+        <Link to="/carrinho">Carrinho ({quantidadeTotal})</Link>
       </header>
 
-      <label htmlFor="busca-produtos">Buscar produto</label>
-      <input
+      <TextField
         id="busca-produtos"
+        label="Buscar produto"
         type="search"
         value={termo}
         onChange={(evento) => setTermo(evento.target.value)}
         placeholder="Digite o nome do produto"
+        fullWidth
+        size="medium"
       />
 
       {produtosFiltrados.length === 0 ? (
         <section>
           <p>Nenhum produto encontrado</p>
           {termo && (
-            <button type="button" onClick={() => setTermo('')}>
+            <button type="button" onClick={() => setTermo("")}>
               Limpar busca
             </button>
           )}

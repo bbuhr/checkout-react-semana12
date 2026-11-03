@@ -1,88 +1,145 @@
+import { Link } from "react-router-dom";
+import {
+  Button,
+  Card,
+  CardContent,
+  IconButton,
+  Typography,
+} from "@mui/material";
 
-import { Link } from 'react-router-dom';
-import useCarrinho from '../hooks/useCarrinho';
-import formatarMoeda from '../utils/formatarMoeda';
+import useCarrinho from "../hooks/useCarrinho";
+import formatarMoeda from "../utils/formatarMoeda";
 
 export default function Carrinho() {
-  const {
-    itens,
-    alterarQuantidade,
-    removerItem,
-    valorTotal,
-  } = useCarrinho();
+  const { itens, alterarQuantidade, removerItem, valorTotal } = useCarrinho();
 
   if (itens.length === 0) {
     return (
-      <main>
+      <main className="carrinho">
         <h1>Meu carrinho</h1>
-        <p>Seu carrinho está vazio.</p>
-        <Link to="/produtos">Continuar comprando</Link>
+
+        <Card className="carrinho-vazio">
+          <CardContent>
+            <Typography variant="h6">Seu carrinho está vazio.</Typography>
+
+            <Typography color="text.secondary">
+              Adicione produtos para continuar sua compra.
+            </Typography>
+
+            <Button
+              component={Link}
+              to="/produtos"
+              variant="contained"
+              sx={{ mt: 2 }}
+            >
+              Explorar produtos
+            </Button>
+          </CardContent>
+        </Card>
       </main>
     );
   }
 
   return (
-    <main>
-      <header>
-        <h1>Meu carrinho</h1>
-      </header>
+    <main className="carrinho">
+      <h1>Meu carrinho</h1>
 
-      <section aria-label="Produtos do carrinho">
-        {itens.map((item) => (
-          <article key={item.id} className="item-carrinho">
-            <img
-              src={item.imagem}
-              alt={item.nome}
-              width="100"
-              loading="lazy"
-            />
+      <div className="carrinho__layout">
+        <section className="carrinho__itens" aria-label="Produtos do carrinho">
+          {itens.map((item) => (
+            <Card key={item.id} className="item-carrinho">
+              <img src={item.imagem} alt={item.nome} loading="lazy" />
 
-            <div>
-              <h2>{item.nome}</h2>
-              <p>Preço unitário: {formatarMoeda(item.preco)}</p>
-              <p>
-                Subtotal: {formatarMoeda(item.preco * item.quantidade)}
-              </p>
+              <CardContent className="item-carrinho__conteudo">
+                <div>
+                  <Typography variant="h6">{item.nome}</Typography>
 
-              <label htmlFor={`quantidade-${item.id}`}>
-                Quantidade
-              </label>
-              <input
-                id={`quantidade-${item.id}`}
-                type="number"
-                min="1"
-                max={item.estoque}
-                value={item.quantidade}
-                onChange={(evento) => {
-                  const quantidade = Number(evento.target.value);
+                  <Typography color="text.secondary">
+                    Preço unitário: {formatarMoeda(item.preco)}
+                  </Typography>
 
-                  if (Number.isInteger(quantidade) && quantidade >= 1) {
-                    alterarQuantidade(item.id, quantidade);
-                  }
-                }}
-              />
+                  <Typography fontWeight="bold">
+                    Subtotal: {formatarMoeda(item.preco * item.quantidade)}
+                  </Typography>
+                </div>
 
-              <button
-                type="button"
-                onClick={() => removerItem(item.id)}
+                <div className="item-carrinho__acoes">
+                  <span>Quantidade:</span>
+
+                  <div className="controle-quantidade">
+                    <IconButton
+                      aria-label={`Diminuir quantidade de ${item.nome}`}
+                      disabled={item.quantidade <= 1}
+                      onClick={() =>
+                        alterarQuantidade(item.id, item.quantidade - 1)
+                      }
+                    >
+                      −
+                    </IconButton>
+
+                    <Typography component="span">{item.quantidade}</Typography>
+
+                    <IconButton
+                      aria-label={`Aumentar quantidade de ${item.nome}`}
+                      disabled={item.quantidade >= item.estoque}
+                      onClick={() =>
+                        alterarQuantidade(item.id, item.quantidade + 1)
+                      }
+                    >
+                      +
+                    </IconButton>
+                  </div>
+
+                  <Button
+                    color="error"
+                    variant="outlined"
+                    size="small"
+                    onClick={() => removerItem(item.id)}
+                  >
+                    Remover
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </section>
+
+        <aside className="carrinho__resumo">
+          <Card>
+            <CardContent>
+              <Typography variant="h6">Resumo da compra</Typography>
+
+              <Typography color="text.secondary">
+                {itens.reduce((total, item) => total + item.quantidade, 0)}{" "}
+                unidade(s)
+              </Typography>
+
+              <Typography variant="h5" fontWeight="bold" sx={{ my: 2 }}>
+                {formatarMoeda(valorTotal)}
+              </Typography>
+
+              <Button
+                component={Link}
+                to="/pagamento"
+                variant="contained"
+                fullWidth
               >
-                Remover
-              </button>
-            </div>
-          </article>
-        ))}
-      </section>
+                Finalizar compra
+              </Button>
 
-      <section aria-label="Resumo da compra">
-        <h2>Total da compra</h2>
-        <p>{formatarMoeda(valorTotal)}</p>
-      </section>
-
-      <nav aria-label="Ações do carrinho">
-        <Link to="/produtos">Continuar comprando</Link>
-        {' | '}
-        <Link to="/pagamento">Ir para pagamento</Link>
-      </nav>
+              <Button
+                component={Link}
+                to="/produtos"
+                variant="text"
+                fullWidth
+                sx={{ mt: 1 }}
+              >
+                Continuar comprando
+              </Button>
+            </CardContent>
+          </Card>
+        </aside>
+      </div>
     </main>
   );
 }

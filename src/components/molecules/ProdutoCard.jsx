@@ -1,11 +1,11 @@
-
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import Button from "@mui/material/Button";
 
 function formatarMoeda(valor) {
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
   }).format(valor);
 }
 
@@ -24,21 +24,18 @@ export default function ProdutoCard({ produto, aoAdicionar }) {
       <div className="produto-card__conteudo">
         <p className="produto-card__categoria">{produto.categoria}</p>
         <h2>{produto.nome}</h2>
-        <p className="produto-card__preco">
-          {formatarMoeda(produto.preco)}
-        </p>
+        <p className="produto-card__preco">{formatarMoeda(produto.preco)}</p>
 
-        <Link to={`/produtos/${produto.id}`}>
-          Ver detalhes
-        </Link>
+        <Link to={`/produtos/${produto.id}`}>Ver detalhes</Link>
 
-        <button
-          type="button"
+        <Button
+          variant="contained"
+          fullWidth
           onClick={() => aoAdicionar(produto)}
           disabled={semEstoque}
         >
-          {semEstoque ? 'Sem estoque' : 'Adicionar ao carrinho'}
-        </button>
+          {semEstoque ? "Sem estoque" : "Adicionar ao carrinho"}
+        </Button>
       </div>
     </article>
   );
