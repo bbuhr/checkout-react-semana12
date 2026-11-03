@@ -1,10 +1,9 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-
-import { buscarProdutoPorId } from '../services/api';
-import useCarrinho from '../hooks/useCarrinho';
-import formatarMoeda from '../utils/formatarMoeda';
+import { buscarProdutoPorId } from "../services/api";
+import useCarrinho from "../hooks/useCarrinho";
+import formatarMoeda from "../utils/formatarMoeda";
 
 export default function DetalheProduto() {
   const { id } = useParams();
@@ -12,7 +11,7 @@ export default function DetalheProduto() {
 
   const [produto, setProduto] = useState(null);
   const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState('');
+  const [erro, setErro] = useState("");
   const [naoEncontrado, setNaoEncontrado] = useState(false);
 
   useEffect(() => {
@@ -20,7 +19,7 @@ export default function DetalheProduto() {
 
     async function carregarProduto() {
       setCarregando(true);
-      setErro('');
+      setErro("");
       setNaoEncontrado(false);
       setProduto(null);
 
@@ -53,7 +52,11 @@ export default function DetalheProduto() {
   }, [id]);
 
   if (carregando) {
-    return <main><p>Carregando produto...</p></main>;
+    return (
+      <main>
+        <p>Carregando produto...</p>
+      </main>
+    );
   }
 
   if (erro) {
@@ -97,9 +100,7 @@ export default function DetalheProduto() {
             disabled={produto.estoque <= 0}
             onClick={() => adicionarItem(produto)}
           >
-            {produto.estoque <= 0
-              ? 'Sem estoque'
-              : 'Adicionar ao carrinho'}
+            {produto.estoque <= 0 ? "Sem estoque" : "Adicionar ao carrinho"}
           </button>
 
           <p>
